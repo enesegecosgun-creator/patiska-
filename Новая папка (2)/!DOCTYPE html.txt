@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patiska - Женская одежда</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #B8E0D2; color: #5A5A5A; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+        .container { max-width: 500px; width: 100%; background: white; border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        header { text-align: center; margin-bottom: 25px; }
+        h1 { color: #7A6F8C; font-size: 2.5rem; margin-bottom: 10px; font-weight: 700; }
+        .subtitle { color: #8B7B96; font-size: 1.1rem; font-weight: 500; }
+        .compact-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+        .compact-btn { flex: 1 1 45%; display: flex; align-items: center; justify-content: center; padding: 16px 12px; background: white; border-radius: 12px; text-decoration: none; color: #5A5A5A; transition: all 0.3s ease; border: 1px solid #f0f0f0; font-size: 0.95rem; font-weight: 600; gap: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); cursor: pointer; min-width: 140px; }
+        .compact-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+        .compact-btn i { font-size: 1.4rem; }
+        .instagram { color: #E1306C; border-left: 4px solid #E1306C; }
+        .whatsapp { color: #25D366; border-left: 4px solid #25D366; }
+        .telegram { color: #0088cc; border-left: 4px solid #0088cc; }
+        .phone { color: #8DB596; border-left: 4px solid #8DB596; }
+        .map { color: #95B8D1; border-left: 4px solid #95B8D1; }
+        .copy { color: #8B7B96; border-left: 4px solid #8B7B96; background: white; }
+        .info-card { background: #f8f9fa; border-radius: 15px; padding: 20px; margin: 20px 0; border-left: 5px solid #95B8D1; text-align: center; }
+        .phone-number { font-size: 1.6rem; font-weight: 700; color: #8DB596; margin: 10px 0; letter-spacing: 1px; }
+        .address { font-size: 1.2rem; font-weight: 600; color: #95B8D1; margin: 12px 0; line-height: 1.4; }
+        .hours { color: #8B7B96; font-weight: 500; margin-top: 8px; }
+        footer { text-align: center; margin-top: 25px; color: #7A6F8C; font-size: 0.9rem; opacity: 0.9; }
+        .success-message { position: fixed; top: 20px; right: 20px; background: #8DB596; color: white; padding: 15px 20px; border-radius: 10px; transform: translateX(150%); transition: transform 0.4s ease; z-index: 1000; font-weight: 600; box-shadow: 0 5px 15px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 10px; }
+        .success-message.show { transform: translateX(0); }
+        @media (max-width: 480px) { .container { padding: 20px; } .compact-buttons { flex-direction: column; } .compact-btn { flex: 1 1 100%; } h1 { font-size: 2rem; } .phone-number { font-size: 1.4rem; } .address { font-size: 1.1rem; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Patiska</h1>
+            <p class="subtitle">Бутик женской одежды в Махачкале</p>
+        </header>
+        <div class="compact-buttons">
+            <a href="https://www.instagram.com/butik_patiska?utm_source=qr&igsh=MWY2aGtwdDU0Zm5rMg==" target="_blank" class="compact-btn instagram"><i class="fab fa-instagram"></i><span>Instagram</span></a>
+            <a href="https://wa.me/79894977059" target="_blank" class="compact-btn whatsapp"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></a>
+            <a href="https://t.me/BUTIKPATISKA" target="_blank" class="compact-btn telegram"><i class="fab fa-telegram"></i><span>Telegram</span></a>
+            <a href="tel:+79894977059" class="compact-btn phone"><i class="fas fa-phone"></i><span>Позвонить</span></a>
+            <a href="https://yandex.ru/maps/?text=Махачкала, ул. Батырая, 99, Patiska" target="_blank" class="compact-btn map"><i class="fas fa-map-marker-alt"></i><span>Карты</span></a>
+            <button class="compact-btn copy" onclick="copyToClipboard()"><i class="far fa-copy"></i><span>Копировать номер</span></button>
+        </div>
+        <div class="info-card">
+            <div class="phone-number">+7 (989) 497-70-59</div>
+            <div class="address">ул. Батырая, 99, Махачкала</div>
+            <div class="hours">Ежедневно с 9:00 до 20:00</div>
+        </div>
+    </div>
+    <div class="success-message" id="successMessage"><i class="fas fa-check-circle"></i><span>Номер скопирован!</span></div>
+    <footer>© 2023 Patiska - Женская одежда</footer>
+    <script>
+        function copyToClipboard() {
+            navigator.clipboard.writeText("+79894977059").then(function() {
+                const message = document.getElementById('successMessage');
+                message.classList.add('show');
+                setTimeout(() => message.classList.remove('show'), 2000);
+            });
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('.compact-btn');
+            buttons.forEach((button, index) => {
+                setTimeout(() => {
+                    button.style.opacity = '0';
+                    button.style.transform = 'translateY(20px)';
+                    button.style.transition = 'all 0.4s ease';
+                    setTimeout(() => {
+                        button.style.opacity = '1';
+                        button.style.transform = 'translateY(0)';
+                    }, 50);
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
